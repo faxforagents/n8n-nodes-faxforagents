@@ -31,5 +31,20 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm test
-      - name: Publish (OIDC trusted publishing, no token)
-        run: npm publish --access public --provenance
+      # A bare npm publish stops in prepublishOnly (n8n-node prerelease), which only lets a publish
+      # through under RELEASE_MODE. In GitHub Actions `npm run release` (n8n-node release) runs lint
+      # and build, then npm publish with RELEASE_MODE and provenance, as the starter's workflow does.
+      # Tag 0.1.1 failed there on 2026-12-15.
+      #
+      # OIDC trusted publishing needs the npm setup above. This repository's OIDC tokens carry the
+      # immutable subject format, which the npm registry did not match on 2026-11-09 (npm/cli issue
+      # 9969, see faxforagents/mcp publish.yml). With an NPM_TOKEN secret (publish only, this package)
+      # the step publishes with it. Without one it uses the OIDC exchange.
+      # npm 11.5.1 or later does the OIDC exchange. Node 22 ships npm 10.
+      - run: npm install -g npm@latest
+      - name: Publish with provenance
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm run release
