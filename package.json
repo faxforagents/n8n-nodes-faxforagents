@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-faxforagents",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n community node for Fax for Agents: prepare a document, quote it, send the fax, read its status, list faxes and read the inbox through the Fax for Agents API.",
   "license": "MIT",
   "homepage": "https://faxforagents.com",
