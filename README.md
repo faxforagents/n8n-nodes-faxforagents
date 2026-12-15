@@ -42,7 +42,7 @@ automation platform.
 Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in
 the n8n community nodes documentation. The package name is `n8n-nodes-faxforagents`.
 
-An n8n AI Agent can also get the full 17-tool surface without this package. Point the MCP Client
+An n8n AI Agent can also get the full 18-tool surface without this package. Point the MCP Client
 Tool node at the hosted server, `https://mcp.faxforagents.com/mcp/`. The
 [MCP page](https://faxforagents.com/mcp/) has the settings.
 
@@ -98,8 +98,9 @@ The send flow is three nodes in a row: Prepare, then Quote with the document id,
 quote id. Get Status afterwards tells you whether it arrived. A `partial` or `unknown` outcome never
 retransmits on its own.
 
-Price card launch-v3 is effective from 2026-11-12. $0.039 per page sent, $0.019 per page received. $2 per
-number per month, $19 per month for the Agent workspace. Sandbox pages cost 0.
+Price card launch-v4 is effective from 2026-11-27. $0.039 per page sent, $0.019 per page received. $2 per
+number per month, $19 per month for the Agent workspace. A page received on a number in Germany or Sweden
+costs $0.025, in the United Kingdom $0.023. Sandbox pages cost 0.
 
 ## Resources
 
