@@ -26,3 +26,13 @@ Keys look like `ffa_live_...` and `ffa_test_...`. A live API key spends your pre
 - Give an agent a key of its own with the scopes it needs and nothing more. An agent's API key can never
   carry `approval:decide`, `key:admin`, `policy:admin`, `agent:admin`, `billing:write` or
   `webhook:admin`.
+
+## Known advisories without a fix (checked 23 Dec 2026)
+
+- axios, semver, uuid and zod (through `@n8n/ai-node-sdk`), and minimatch, css-what and domutils (through
+  `@n8n/eslint-plugin-community-nodes` and typescript-eslint). That is 11 Dependabot alerts in all, for example
+  GHSA-6746-99mh-37fc, GHSA-mrhx-c7xc-m3w5 and GHSA-rfgr-cjwv-66j6. Every copy comes in through
+  `@n8n/node-cli` 1.8.0, the build and lint tool, which is newer than the version npm tags latest (1.7.3).
+  Dependabot's own security updates for these could not resolve within its ranges. The community lint bans
+  `overrides`, so they cannot be lifted here. The published node has no runtime dependencies, only the
+  `n8n-workflow` peer, so none of these packages ships with it. The lockfile moves when `@n8n/node-cli` does.
