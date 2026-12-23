@@ -27,12 +27,29 @@ Keys look like `ffa_live_...` and `ffa_test_...`. A live API key spends your pre
   carry `approval:decide`, `key:admin`, `policy:admin`, `agent:admin`, `billing:write` or
   `webhook:admin`.
 
-## Known advisories without a fix (checked 23 Dec 2026)
+## Dependency advisories (checked 23 Dec 2026)
 
-- axios, semver, uuid and zod (through `@n8n/ai-node-sdk`), and minimatch, css-what and domutils (through
-  `@n8n/eslint-plugin-community-nodes` and typescript-eslint). That is 11 Dependabot alerts in all, for example
-  GHSA-6746-99mh-37fc, GHSA-mrhx-c7xc-m3w5 and GHSA-rfgr-cjwv-66j6. Every copy comes in through
-  `@n8n/node-cli` 1.8.0, the build and lint tool, which is newer than the version npm tags latest (1.7.3).
-  Dependabot's own security updates for these could not resolve within its ranges. The community lint bans
-  `overrides`, so they cannot be lifted here. The published node has no runtime dependencies, only the
-  `n8n-workflow` peer, so none of these packages ships with it. The lockfile moves when `@n8n/node-cli` does.
+The published node has no runtime dependencies. Its one peer is `n8n-workflow`, which the n8n host supplies.
+Everything below is in the lock only for building, linting and type checks. The community lint bans
+`overrides`, and Dependabot's own security updates for these could not resolve. Each alert is dismissed as a
+tolerable risk with its reason.
+
+From the `n8n-workflow` peer (n8n-workflow 2.46.5 in the lock):
+
+- axios 1.20.0, pinned exactly by n8n-workflow 2.46.5 (GHSA-6746-99mh-37fc, fixed in 1.21.0).
+- semver 7.7.3, pinned by `@n8n/utils` 1.53.1 under it (GHSA-rfgr-cjwv-66j6, fixed in 7.8.6).
+- zod 3.25.76, from `@n8n/expression-runtime` 0.37.5 under it (GHSA-mrhx-c7xc-m3w5, fixed in 4.6.6). The
+  LangChain packages under `@n8n/node-cli` hold the same copy.
+
+In production the n8n host loads its own copy of these, never one from this package.
+
+From `@n8n/node-cli` 1.8.0, the build and lint tool:
+
+- uuid 10.0.0 under `@langchain/classic` and `@langchain/community` in its AI SDK (GHSA-w5hq-g745-h8pq).
+- minimatch 10.2.6 under typescript-eslint 8.70.0 and `@oclif/core` (GHSA-g3hv-75wg-m249 and
+  GHSA-c859-jr93-m5j4).
+- domutils 3.2.2 and css-what 7.0.0 under `@n8n/eslint-plugin-community-nodes` 1.8.0, through css-select 6
+  (three domutils advisories and GHSA-4x64-245j-54h4). css-select 6 calls `isTag`, which domutils 4 dropped.
+
+The lock was refreshed within its ranges on 23 Dec. The minimatch under eslint 10.17.0 went from 11.0.9 to
+11.0.22, which clears GHSA-3924-r96c-gp9w. The semver under `@oclif/core` went from 7.8.5 to 7.8.6.
