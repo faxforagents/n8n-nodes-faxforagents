@@ -36,7 +36,8 @@ tolerable risk with its reason.
 
 From the `n8n-workflow` peer (n8n-workflow 2.46.5 in the lock):
 
-- axios 1.20.0, pinned exactly by n8n-workflow 2.46.5 (GHSA-6746-99mh-37fc, fixed in 1.21.0).
+- axios 1.20.0, pinned exactly by n8n-workflow 2.46.5 (GHSA-6746-99mh-37fc and GHSA-26pv-57r2-4g6r,
+  fixed in 1.21.0 and 1.22.0). Every other axios copy in the lock is 1.22.0.
 - semver 7.7.3, pinned by `@n8n/utils` 1.53.1 under it (GHSA-rfgr-cjwv-66j6, fixed in 7.8.6).
 - zod 3.25.76, from `@n8n/expression-runtime` 0.37.5 under it (GHSA-mrhx-c7xc-m3w5, fixed in 4.6.6). The
   LangChain packages under `@n8n/node-cli` hold the same copy.
