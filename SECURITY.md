@@ -51,6 +51,11 @@ From `@n8n/node-cli` 1.8.0, the build and lint tool:
   GHSA-c859-jr93-m5j4).
 - domutils 3.2.2 and css-what 7.0.0 under `@n8n/eslint-plugin-community-nodes` 1.8.0, through css-select 6
   (three domutils advisories and GHSA-4x64-245j-54h4). css-select 6 calls `isTag`, which domutils 4 dropped.
+- glob 11.1.0 under rimraf 6.0.1 (GHSA-ph72-6qx5-m2gq, fixed in 15.0.5 only). `@n8n/node-cli` pins that
+  rimraf exactly in every release up to 1.8.1 and 0.59.18. rimraf 6.1.6 and later use a patched glob, so
+  this clears when node-cli moves its pin. Added 31 Dec 2026.
 
 The lock was refreshed within its ranges on 23 Dec. The minimatch under eslint 10.17.0 went from 11.0.9 to
 11.0.22, which clears GHSA-3924-r96c-gp9w. The semver under `@oclif/core` went from 7.8.5 to 7.8.6.
+On 31 Dec `npm update minimatch` moved the two copies under eslint and `@eslint/config-array` from 11.0.22
+to 11.0.31, which clears GHSA-p9q2-3w37-w9wr.
